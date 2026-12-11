@@ -14,9 +14,11 @@ LINE = (
 
 # The gate requires 1-200 characters, one line, not only whitespace.
 assert 1 <= len(LINE) <= 200 and "\n" not in LINE and LINE.strip()
+# Output is exactly LINE plus one trailing newline, every run.
 
 
 def main() -> None:
+    # /output is the sandbox output dir the harness reads entry.txt from.
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
